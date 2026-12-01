@@ -116,7 +116,7 @@ export default function SmsReviewPage() {
 		<>
 			<Head title={sms?.sender ?? "SMS"} />
 
-			<div className="flex flex-1 flex-col gap-6 p-4">
+			<div className="flex flex-1 flex-col gap-4">
 				<div className="flex items-center justify-between gap-4">
 					<Link
 						href="/sms"
@@ -160,7 +160,7 @@ export default function SmsReviewPage() {
 					</Dialog>
 				</div>
 
-				<div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+				<div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 					<div className="space-y-2 rounded-xl border bg-card p-4 shadow-sm">
 						<p className="text-xs font-medium text-muted-foreground">{sms?.sender ?? "Message"}</p>
 						{sms ? (
@@ -170,7 +170,7 @@ export default function SmsReviewPage() {
 						)}
 					</div>
 
-					<div className="min-w-0 rounded-xl border bg-card p-6 shadow-sm">
+					<div className="min-w-0 rounded-xl border bg-card p-4 shadow-sm">
 						{isLoadingDetails && <SmsDetailsSkeleton />}
 
 						{sms?.status === "processing" && (

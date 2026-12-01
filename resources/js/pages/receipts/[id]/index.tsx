@@ -143,7 +143,7 @@ export default function ReceiptReviewPage() {
 		<>
 			<Head title={receipt?.merchant ?? "Receipt"} />
 
-			<div className="flex flex-1 flex-col gap-6 p-4">
+			<div className="flex flex-1 flex-col gap-4">
 				<div className="flex items-center justify-between gap-4">
 					<Link
 						href="/receipts"
@@ -187,8 +187,8 @@ export default function ReceiptReviewPage() {
 					</Dialog>
 				</div>
 
-				<div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-					<div className="rounded-xl border bg-card p-4 shadow-sm">
+				<div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+					<div className="rounded-xl border bg-card p-2 shadow-sm">
 						<ReceiptPreview
 							receiptId={id}
 							originalName={receipt?.originalName}
@@ -196,7 +196,7 @@ export default function ReceiptReviewPage() {
 						/>
 					</div>
 
-					<div className="min-w-0 rounded-xl border bg-card p-6 shadow-sm">
+					<div className="min-w-0 rounded-xl border bg-card p-4 shadow-sm">
 						{isLoadingDetails && <ReceiptDetailsSkeleton />}
 
 						{receipt?.status === "processing" && (
