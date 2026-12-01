@@ -17,7 +17,10 @@ class AdminNewUserSignupNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(protected User $newUser) {}
+    public function __construct(
+        protected User $newUser,
+        protected ?User $referrer = null,
+    ) {}
 
     /**
      * @return array<int, string>
@@ -29,7 +32,13 @@ class AdminNewUserSignupNotification extends Notification implements ShouldQueue
 
     protected function bodyLine(): string
     {
-        return "New user signed up: {$this->newUser->name} ({$this->newUser->email}).";
+        $line = "New user signed up: {$this->newUser->name} ({$this->newUser->email}).";
+
+        if ($this->referrer) {
+            $line .= " Referred by {$this->referrer->name}.";
+        }
+
+        return $line;
     }
 
     public function toWebPush($notifiable, $notification): WebPushMessage
@@ -39,7 +48,7 @@ class AdminNewUserSignupNotification extends Notification implements ShouldQueue
             ->icon('/notification-badge-192x192.png')
             ->badge('/notification-badge-192x192.png')
             ->body($this->bodyLine())
-            ->openAction('ai-usage', 'View AI usage', '/admin/ai-usage')
-            ->data(['url' => '/overview']);
+            ->openAction('users', 'View users', '/admin/users')
+            ->data(['url' => '/admin/users']);
     }
 }

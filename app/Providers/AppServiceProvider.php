@@ -30,7 +30,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * The Pulse dashboard (/pulse), the AI usage page and the logins page are for the same people as
+     * The Pulse dashboard (/pulse) and the AI usage, logins, users and referrals pages are for the same people as
      * Telescope, so there's one admin list to maintain (see TelescopeServiceProvider).
      */
     protected function configurePulse(): void
@@ -38,6 +38,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('viewPulse', fn (?User $user = null): bool => Gate::forUser($user)->allows('viewTelescope'));
         Gate::define('viewAiUsage', fn (?User $user = null): bool => Gate::forUser($user)->allows('viewTelescope'));
         Gate::define('viewUserLogins', fn (?User $user = null): bool => Gate::forUser($user)->allows('viewTelescope'));
+        Gate::define('viewUsers', fn (?User $user = null): bool => Gate::forUser($user)->allows('viewTelescope'));
+        Gate::define('viewReferrals', fn (?User $user = null): bool => Gate::forUser($user)->allows('viewTelescope'));
     }
 
     /**

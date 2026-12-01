@@ -130,6 +130,15 @@ export default function ReceiptsPage() {
 							title="Receipts"
 							description="Scan or upload a receipt and we'll read the items and sort them into your categories. You review everything before it's added."
 						/>
+						<p className="text-xs text-muted-foreground">
+							Paid by M-Pesa or card?{" "}
+							<Link
+								href="/sms"
+								variant="text"
+								size="none">
+								Add the SMS instead
+							</Link>
+						</p>
 						{importing && (
 							<p className="flex items-center gap-2 text-sm text-muted-foreground">
 								<Spinner /> Uploading the receipt you shared…

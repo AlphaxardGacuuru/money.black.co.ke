@@ -5,6 +5,7 @@ import {
 	ChartColumnIncreasing,
 	FileSpreadsheet,
 	Lightbulb,
+	MessageSquareText,
 	ReceiptText,
 	Tags,
 	Wallet,
@@ -56,6 +57,11 @@ export const mainNavItems: NavItem[] = [
 
 /** Sidebar only: the bottom nav on phones has room for just the main items. */
 const sidebarOnlyNavItems: NavItem[] = [
+	{
+		title: "SMS",
+		href: "/sms",
+		icon: MessageSquareText,
+	},
 	{
 		title: "Category ideas",
 		href: "/category-suggestions",

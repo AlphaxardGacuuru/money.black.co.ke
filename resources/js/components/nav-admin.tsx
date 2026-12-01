@@ -6,6 +6,8 @@ import {
 	Layers,
 	LogIn,
 	ShieldCheck,
+	UserPlus,
+	Users,
 } from "lucide-react"
 import {
 	Collapsible,
@@ -28,7 +30,7 @@ import { useApp } from "@/contexts/AppContext"
 import { useCurrentUrl } from "@/hooks/use-current-url"
 
 /**
- * Admin pages: AI usage and logins (SPA pages) and the server-rendered dashboards.
+ * Admin pages: AI usage, logins, users and referrals (SPA pages) and the server-rendered dashboards.
  * Each is shown only to users its gate allows (reported by /api/auth).
  */
 export function NavAdmin() {
@@ -47,6 +49,18 @@ export function NavAdmin() {
 			title: "Logins",
 			href: "/admin/logins",
 			icon: LogIn,
+			internal: true,
+		},
+		auth?.can_view_users && {
+			title: "Users",
+			href: "/admin/users",
+			icon: Users,
+			internal: true,
+		},
+		auth?.can_view_referrals && {
+			title: "Referrals",
+			href: "/admin/referrals",
+			icon: UserPlus,
 			internal: true,
 		},
 		auth?.can_view_telescope && {

@@ -10,6 +10,9 @@ declare const self: ServiceWorkerGlobalScope
 // uploads them. Kept out of Workbox's versioned caches so a new deploy doesn't
 // discard them.
 const SHARED_RECEIPTS_CACHE = "shared-receipts"
+// Text shared to the app (an M-Pesa or bank SMS) waits here until the SMS
+// page sends it, for the same reason.
+const SHARED_SMS_CACHE = "shared-sms"
 const SHARE_TARGET_PATH = "/receipts/share"
 
 // ─── Precache Vite build assets ───────────────────────────────────────────────
@@ -46,9 +49,26 @@ self.addEventListener("activate", (event) => {
 // ─── Share target ─────────────────────────────────────────────────────────────
 
 /**
+ * Hold text shared from another app (an SMS shared from the Messages app) in
+ * Cache Storage and hand off to the SMS page, which sends it with the user's
+ * API token.
+ */
+async function storeSharedSms(text: string) {
+	const cache = await caches.open(SHARED_SMS_CACHE)
+
+	await cache.put(
+		`/shared-sms/${Date.now()}`,
+		new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } })
+	)
+
+	return Response.redirect("/sms?shared=1", 303)
+}
+
+/**
  * Receive files shared from another app (e.g. a receipt PDF from an email),
  * hold them in Cache Storage, and hand off to the Receipts page, which uploads
  * them with the user's API token (the service worker has no access to it).
+ * Text with no file is an SMS, which goes to the SMS page instead.
  */
 async function storeSharedReceipts(request: Request) {
 	try {
@@ -58,7 +78,12 @@ async function storeSharedReceipts(request: Request) {
 			.filter((file): file is File => file instanceof File && file.size > 0)
 
 		if (files.length === 0) {
-			return Response.redirect("/receipts?share=empty", 303)
+			// Some apps put the message in "title" and leave "text" empty.
+			const text = [formData.get("text"), formData.get("title")]
+				.find((value): value is string => typeof value === "string" && value.trim() !== "")
+				?.trim()
+
+			return text ? storeSharedSms(text) : Response.redirect("/receipts?share=empty", 303)
 		}
 
 		const cache = await caches.open(SHARED_RECEIPTS_CACHE)

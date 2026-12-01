@@ -34,6 +34,11 @@ class AiUsage extends Model
      */
     public const FEATURE_MONTHLY_SUMMARY = 'monthly_summary';
 
+    /**
+     * Reading a shared M-Pesa or bank SMS.
+     */
+    public const FEATURE_SMS_READ = 'sms_read';
+
     protected $fillable = [
         'user_id',
         'subject_type',

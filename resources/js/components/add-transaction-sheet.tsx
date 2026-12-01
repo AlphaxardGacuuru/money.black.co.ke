@@ -283,12 +283,17 @@ export default function AddTransactionSheet({
 					error as {
 						response?: {
 							status?: number
-							data?: { errors?: Record<string, unknown> }
+							data?: { message?: string; errors?: Record<string, unknown> }
 						}
 					}
 				).response
 
-				if (response?.status === 422 && response.data?.errors) {
+				if (response?.status !== 422) {
+					toast.error(response?.data?.message ?? "Failed to save transaction")
+					return
+				}
+
+				if (response.data?.errors) {
 					setErrors({
 						account_id: props.getFieldError(response.data.errors.account_id),
 						category_id: props.getFieldError(response.data.errors.category_id),

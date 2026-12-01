@@ -54,6 +54,16 @@ class ReceiptShareTargetTest extends TestCase
         $this->assertStringContainsString($cacheDeclaration, file_get_contents(resource_path('js/hooks/use-shared-receipt-import.ts')));
     }
 
+    public function test_shared_text_goes_to_the_sms_page_through_the_same_cache_it_reads(): void
+    {
+        $cacheDeclaration = 'const SHARED_SMS_CACHE = "shared-sms"';
+
+        $this->assertStringContainsString($cacheDeclaration, $this->serviceWorkerSource());
+        $this->assertStringContainsString($cacheDeclaration, file_get_contents(resource_path('js/hooks/use-shared-sms-import.ts')));
+        $this->assertStringContainsString('Response.redirect("/sms?shared=1", 303)', $this->serviceWorkerSource());
+        $this->assertStringStartsNotWith('money-black-', 'shared-sms');
+    }
+
     public function test_a_share_that_reaches_the_server_redirects_to_receipts_without_a_csrf_error(): void
     {
         Storage::fake('local');

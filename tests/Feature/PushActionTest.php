@@ -8,6 +8,7 @@ use App\Notifications\AdminNewUserSignupNotification;
 use App\Notifications\CategorySuggestionsReady;
 use App\Notifications\Messages\WebPushMessage;
 use App\Notifications\MonthlySummaryReady;
+use App\Notifications\ReferralSignupNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
@@ -99,14 +100,14 @@ class PushActionTest extends TestCase
         $this->assertSame('/category-suggestions', $push['data']['url']);
     }
 
-    public function test_the_admin_signup_alert_opens_ai_usage(): void
+    public function test_the_admin_signup_alert_opens_users(): void
     {
         $admin = User::factory()->create(['email' => config('admin.email')]);
 
         $push = $this->push(new AdminNewUserSignupNotification(User::factory()->create()), $admin);
 
-        $this->assertSame(['ai-usage' => '/admin/ai-usage'], $this->buttons($push));
-        $this->assertSame('/overview', $push['data']['url']);
+        $this->assertSame(['users' => '/admin/users'], $this->buttons($push));
+        $this->assertSame('/admin/users', $push['data']['url']);
     }
 
     public function test_every_button_opens_a_page_that_exists(): void
@@ -120,6 +121,7 @@ class PushActionTest extends TestCase
             new MonthlySummaryReady($summary),
             new CategorySuggestionsReady(['Add a "Fuel" category'], '2026-10'),
             new AdminNewUserSignupNotification(User::factory()->create()),
+            new ReferralSignupNotification(User::factory()->create()),
         ])
             ->map(fn (object $notification) => $this->push($notification, $user))
             ->flatMap(fn (array $push) => [$push['data']['url'], ...array_values($this->buttons($push))])

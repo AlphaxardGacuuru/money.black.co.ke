@@ -29,4 +29,6 @@ Route::middleware(['auth', 'verified'])->group(function() {
         ->name('user-password.update');
 
     Route::get('settings/appearance', fn () => view('app'))->name('appearance.edit');
+
+    Route::get('settings/referrals', fn () => view('app'))->name('referrals.edit');
 });

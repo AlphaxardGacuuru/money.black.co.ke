@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\Referral;
 use App\Models\User;
 use App\Notifications\WelcomeNotification;
 use App\Support\CurrentAccessToken;
@@ -12,6 +13,7 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -22,8 +24,16 @@ class AuthenticatedSessionController extends Controller
 {
     /*
      * Social Logins*/
-    public function redirectToProvider(string $website): RedirectResponse
+    public function redirectToProvider(Request $request, string $website): RedirectResponse
     {
+        // Google's redirect back to handleProviderCallback() carries no
+        // custom params of ours, so a referral code picked up on the way in
+        // is stashed in a short-lived cookie instead. It rides along
+        // automatically since the callback is a same-site top-level GET.
+        if ($request->filled('ref')) {
+            Cookie::queue('referral_ref', $request->string('ref')->toString(), 10);
+        }
+
         return Socialite::driver($website)->redirect();
     }
 
@@ -77,6 +87,9 @@ class AuthenticatedSessionController extends Controller
                 'email_verified_at' => now(),
                 'password' => Str::random(40),
             ]);
+
+            Referral::record($request->cookie('referral_ref'), $dbUser);
+            Cookie::queue(Cookie::forget('referral_ref'));
 
             $dbUser->notify(new WelcomeNotification);
             event(new Registered($dbUser));

@@ -4,13 +4,17 @@ namespace App\Http\Services;
 
 use App\Models\Account;
 use App\Models\Category;
+use App\Models\SmsItem;
 use App\Models\Transaction;
+use App\Services\CategoryCorrectionService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class TransactionService extends Service
 {
+    public function __construct(protected CategoryCorrectionService $corrections) {}
+
     public function index(Request $request): array
     {
         $query = Transaction::query()
@@ -204,6 +208,10 @@ class TransactionService extends Service
             $nextCategory->save();
             $nextAccount->save();
 
+            if ($nextCategory->isNot($currentCategory)) {
+                $this->learnFromSms($transaction, $currentCategory, $nextCategory);
+            }
+
             return [$saved, 'Transaction Updated Successfully', $transaction];
         });
     }
@@ -253,6 +261,21 @@ class TransactionService extends Service
         }
 
         return $query;
+    }
+
+    /**
+     * A transaction read from an SMS moved to another category is a
+     * correction too, so its counterparty's next transactions go there.
+     */
+    private function learnFromSms(Transaction $transaction, Category $from, Category $to): void
+    {
+        $item = SmsItem::query()
+            ->where('transaction_id', $transaction->id)
+            ->first();
+
+        if ($item && $from->type === $to->type) {
+            $this->corrections->record($transaction->user_id, $item->counterparty ?? $item->description, $from->id, $to->id);
+        }
     }
 
     private function applyTransactionImpact(Category $category, Account $account, int $amount): void

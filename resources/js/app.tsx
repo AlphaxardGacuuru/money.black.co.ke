@@ -26,6 +26,7 @@ import InstallAppOnboardingModal from "@/components/install-app-onboarding-modal
 import PermissionsOnboardingModal from "@/components/permissions-onboarding-modal"
 import { discoverPageRoutes } from "@/router/page-routes"
 import NotFound from "@/components/not-found"
+import { captureReferralCode } from "@/lib/referral"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -211,6 +212,8 @@ function PageRenderer() {
 }
 
 // ─── Mount ───────────────────────────────────────────────────────────────────
+
+captureReferralCode()
 
 const container = document.getElementById("app")
 

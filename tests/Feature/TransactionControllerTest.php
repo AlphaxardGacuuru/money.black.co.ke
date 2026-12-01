@@ -268,6 +268,7 @@ class TransactionControllerTest extends TestCase
 
         $response->assertOk();
 
+        $this->assertDatabaseHas('transactions', ['id' => $transaction->id, 'amount' => 500]);
         $this->assertDatabaseHas('accounts', ['id' => $account->id, 'balance' => 500]);
         $this->assertDatabaseHas('categories', ['id' => $category->id, 'total' => 500]);
     }

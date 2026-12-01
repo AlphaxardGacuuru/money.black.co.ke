@@ -26,8 +26,15 @@ class UserResource extends JsonResource
             'can_view_ai_usage' => Gate::forUser($this->resource)->allows('viewAiUsage'),
             'can_view_user_logins' => Gate::forUser($this->resource)
                 ->allows('viewUserLogins'),
+            'can_view_users' => Gate::forUser($this->resource)
+                ->allows('viewUsers'),
+            'can_view_referrals' => Gate::forUser($this->resource)
+                ->allows('viewReferrals'),
             'app_lock_enabled' => (bool) ($this->settings?->app_lock ?? false),
             'app_locked' => AppLock::for($this->resource)->isLocked(),
+            'referrals_count' => $this
+                ->referralsMade()
+                ->count(),
         ];
     }
 }

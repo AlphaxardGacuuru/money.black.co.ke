@@ -16,8 +16,11 @@ export type User = {
 	can_view_pulse?: boolean
 	can_view_ai_usage?: boolean
 	can_view_user_logins?: boolean
+	can_view_users?: boolean
+	can_view_referrals?: boolean
 	app_lock_enabled?: boolean
 	app_locked?: boolean
+	referrals_count?: number
 	settings?: UserSettings | null
 	created_at: string
 	updated_at: string
