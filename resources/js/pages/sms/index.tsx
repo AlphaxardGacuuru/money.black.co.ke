@@ -1,5 +1,5 @@
 import { Head } from "@/lib/spa"
-import { MessageSquareText, Share2 } from "lucide-react"
+import { ClipboardPaste, MessageSquareText, Share2 } from "lucide-react"
 import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
@@ -41,13 +41,12 @@ export default function SmsPage() {
 	const [error, setError] = useState<string>()
 	const [submitting, setSubmitting] = useState(false)
 
-	async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-		event.preventDefault()
+	async function send(text: string) {
 		setSubmitting(true)
 		setError(undefined)
 
 		try {
-			const { sms, message } = await submitSms(body)
+			const { sms, message } = await submitSms(text)
 
 			toast.success(message)
 			setBody("")
@@ -57,6 +56,35 @@ export default function SmsPage() {
 		} finally {
 			setSubmitting(false)
 		}
+	}
+
+	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+		event.preventDefault()
+		send(body)
+	}
+
+	// Reads a message copied in the Messages app and sends it straight away,
+	// for phones that can't share text to the app (iPhone, desktop, some
+	// Android messaging apps).
+	async function handlePaste() {
+		let text = ""
+
+		try {
+			text = (await navigator.clipboard.readText()).trim()
+		} catch {
+			toast.error("Couldn't read the clipboard. Paste the message into the box instead.")
+
+			return
+		}
+
+		if (text === "") {
+			toast.error("Nothing copied yet. Copy the message in Messages first.")
+
+			return
+		}
+
+		setBody(text)
+		send(text)
 	}
 
 	return (
@@ -74,7 +102,7 @@ export default function SmsPage() {
 						/>
 						<p className="flex items-start gap-2 text-xs text-muted-foreground">
 							<Share2 className="mt-0.5 size-3.5 shrink-0" />
-							On Android, long-press a message in Messages, tap Share and pick Black Money. You can select several messages at once.
+							On Android, long-press a message in Messages, tap Share and pick Black Money. If Black Money isn't listed, or you're on an iPhone, copy the message and tap Paste from clipboard.
 						</p>
 						{importing && (
 							<p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -106,13 +134,24 @@ export default function SmsPage() {
 					/>
 					<InputError message={error} />
 					{/* Message End */}
-					<Button
-						type="submit"
-						disabled={submitting || body.trim() === ""}
-						data-test="submit-sms-button">
-						Read message
-						{submitting && <Spinner />}
-					</Button>
+					<div className="flex flex-wrap gap-2">
+						<Button
+							type="submit"
+							disabled={submitting || body.trim() === ""}
+							data-test="submit-sms-button">
+							Read message
+							{submitting && <Spinner />}
+						</Button>
+						<Button
+							type="button"
+							variant="outline"
+							disabled={submitting}
+							onClick={handlePaste}
+							data-test="paste-sms-button">
+							<ClipboardPaste />
+							Paste from clipboard
+						</Button>
+					</div>
 				</form>
 
 				{loading ? (
