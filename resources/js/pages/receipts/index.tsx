@@ -1,5 +1,5 @@
 import { Head } from "@/lib/spa"
-import { Camera, FileText, ReceiptText, Upload } from "lucide-react"
+import { Camera, FileText, MessageSquareText, ReceiptText, Upload } from "lucide-react"
 import { useRef, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { useNavigate } from "@tanstack/react-router"
@@ -95,6 +95,17 @@ export default function ReceiptsPage() {
 					onChange={handleFile}
 				/>
 
+				<Link
+					href="/sms"
+					variant="solid"
+					size="none"
+					aria-label="Add an SMS"
+					title="Add an SMS"
+					className="h-14 min-w-14 rounded-full px-4 normal-case shadow-lg sm:px-5"
+					data-test="add-sms-button">
+					<MessageSquareText className="size-5" />
+					<span className="hidden sm:inline">Add an SMS</span>
+				</Link>
 				<Button
 					type="button"
 					disabled={uploading}
@@ -121,7 +132,7 @@ export default function ReceiptsPage() {
 			{/* Floating Section End */}
 
 			{/* Bottom padding keeps the last receipt clear of the floating buttons. */}
-			<div className="flex flex-1 flex-col gap-6 pb-48 md:pb-28">
+			<div className="flex flex-1 flex-col gap-6 pb-64 md:pb-44">
 				<div className="relative overflow-hidden rounded-2xl border bg-card px-4 py-4 shadow-xs sm:px-5">
 					<div className="pointer-events-none absolute inset-0 bg-linear-to-br from-primary/8 via-transparent to-transparent" />
 
@@ -130,15 +141,6 @@ export default function ReceiptsPage() {
 							title="Receipts"
 							description="Scan or upload a receipt and we'll read the items and sort them into your categories. You review everything before it's added."
 						/>
-						<p className="text-xs text-muted-foreground">
-							Paid by M-Pesa or card?{" "}
-							<Link
-								href="/sms"
-								variant="text"
-								size="none">
-								Add the SMS instead
-							</Link>
-						</p>
 						{importing && (
 							<p className="flex items-center gap-2 text-sm text-muted-foreground">
 								<Spinner /> Uploading the receipt you shared…
