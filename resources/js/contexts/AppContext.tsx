@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query"
 import { useRouter } from "@tanstack/react-router"
 import type { ChangeEvent } from "react"
 import Axios from "@/lib/axios"
+import { useSyncPushSubscription } from "@/hooks/use-push-notifications"
 import { AUTH_QUERY, clearAuth, isUnauthenticated } from "@/middleware/auth"
 import type {
 	AppContextValue,
@@ -245,6 +246,8 @@ export const AppProvider = ({ children }: AppProviderProps) => {
 			setLocalStorage("auth", auth)
 		}
 	}, [auth])
+
+	useSyncPushSubscription(auth?.id)
 
 	// The saved session expired or was revoked: forget it and re-run the route
 	// guards, which send protected pages to /login.
