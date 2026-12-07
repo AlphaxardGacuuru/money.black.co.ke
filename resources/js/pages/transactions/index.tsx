@@ -257,11 +257,11 @@ export default function TransactionsIndex() {
 												<div className="flex w-full flex-1 justify-between">
 													{/* Title and Notes Start */}
 													<div className="flex flex-col justify-between gap-1">
-														{/* Category Name Start */}
+														{/* Notes Start */}
 														<div className="text-base leading-tight">
-															{transaction.categoryName}
+															{transaction.notes?.trim() || transaction.categoryName}
 														</div>
-														{/* Category Name End */}
+														{/* Notes End */}
 														<div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
 															{/* Account Name Start */}
 															<span className="capitalize">
@@ -277,18 +277,20 @@ export default function TransactionsIndex() {
 															{/* Category Type End */}
 														</div>
 														{/* Title and Notes End */}
-														{/* Notes Start */}
-														<div
-															className="text-sm text-white"
-															style={{
-																color:
-																	transaction.categoryColor ??
-																	transaction.accountColor ??
-																	"#0f172a",
-															}}>
-															{transaction.notes?.trim()}
-														</div>
-														{/* Notes End */}
+														{/* Category Name Start */}
+														{transaction.notes?.trim() ? (
+															<div
+																className="text-sm text-white"
+																style={{
+																	color:
+																		transaction.categoryColor ??
+																		transaction.accountColor ??
+																		"#0f172a",
+																}}>
+																{transaction.categoryName}
+															</div>
+														) : null}
+														{/* Category Name End */}
 													</div>
 													{/* Title and Notes Start */}
 													{/* Amount and Date Start */}

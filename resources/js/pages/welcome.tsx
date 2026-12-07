@@ -82,11 +82,11 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 					<div className="absolute -bottom-32 left-[38%] size-80 rounded-full bg-chart-4/15 blur-3xl motion-safe:animate-pulse" />
 				</div>
 
-				<header className="relative mx-auto flex w-full max-w-7xl items-center justify-between px-6 pt-6 lg:px-10">
+				<header className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-6 lg:px-10">
 					<AppLogo
 						variant="full"
-						className="h-16 w-auto dark:invert"
-						iconClassName="h-26 w-26 lg:h-36 lg:w-36"
+						className="h-14 w-auto shrink-0 sm:h-16 dark:invert"
+						iconClassName="h-20 w-20 sm:h-26 sm:w-26 lg:h-36 lg:w-36"
 					/>
 
 					<nav className="flex items-center gap-2 sm:gap-3">
@@ -95,7 +95,7 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 								href={getHomePageHref(auth.home_page)}
 								variant="unstyled"
 								size="none"
-								className="inline-flex items-center gap-2 rounded-md border border-border/80 bg-card/70 px-4 py-2 text-sm font-medium shadow-xs backdrop-blur transition-colors hover:bg-accent">
+								className="inline-flex items-center gap-2 rounded-md border border-border/80 bg-card/70 px-3 py-2 text-sm font-medium whitespace-nowrap shadow-xs backdrop-blur transition-colors hover:bg-accent sm:px-4">
 								Open Dashboard
 								<ArrowRight className="size-4" />
 							</Link>
@@ -113,7 +113,7 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 										href={toUrl(register())}
 										variant="unstyled"
 										size="none"
-										className="inline-flex items-center rounded-md border border-border/80 bg-card/70 px-4 py-2 text-sm font-medium shadow-xs backdrop-blur transition-colors hover:bg-accent">
+										className="hidden items-center rounded-md border border-border/80 bg-card/70 px-4 py-2 text-sm font-medium shadow-xs backdrop-blur transition-colors hover:bg-accent sm:inline-flex">
 										Create account
 									</Link>
 								)}
@@ -122,14 +122,14 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 					</nav>
 				</header>
 
-				<main className="relative mx-auto grid w-full max-w-7xl gap-10 px-6 pt-10 pb-14 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-10 lg:pt-16">
+				<main className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-14 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-10 lg:pt-16">
 					<section className="space-y-6 duration-700 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6">
 						<span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
 							<Sparkles className="size-3.5" />
 							Budgeting With Clarity
 						</span>
 
-						<h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+						<h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
 							Turn every transaction into a smarter financial decision.
 						</h1>
 
@@ -139,12 +139,12 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 							split into categories and ready to add in seconds.
 						</p>
 
-						<div className="flex flex-wrap items-center gap-3 pt-2">
+						<div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
 							<Link
 								href={auth ? getHomePageHref(auth.home_page) : toUrl(login())}
 								variant="unstyled"
 								size="none"
-								className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-primary/90">
+								className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-primary/90">
 								{auth ? "Go to dashboard" : "Start tracking now"}
 								<ArrowRight className="size-4" />
 							</Link>
@@ -153,7 +153,7 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 									href={toUrl(register())}
 									variant="unstyled"
 									size="none"
-									className="inline-flex items-center rounded-md border border-border/80 bg-card/80 px-5 py-2.5 text-sm font-semibold shadow-xs backdrop-blur transition-colors hover:bg-accent">
+									className="inline-flex items-center justify-center rounded-md border border-border/80 bg-card/80 px-5 py-2.5 text-sm font-semibold shadow-xs backdrop-blur transition-colors hover:bg-accent">
 									Create free account
 								</Link>
 							) : null}
@@ -176,7 +176,7 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 					</section>
 
 					<section className="relative delay-200 duration-900 motion-safe:animate-in motion-safe:slide-in-from-bottom-10 motion-safe:fade-in">
-						<div className="rounded-2xl border border-border/80 bg-card/85 p-5 shadow-xl backdrop-blur sm:p-6">
+						<div className="rounded-2xl border border-border/80 bg-card/85 p-4 shadow-xl backdrop-blur sm:p-6">
 							<div className="mb-5 flex items-center justify-between">
 								<h2 className="text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase">
 									Snapshot
@@ -238,13 +238,13 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 							</div>
 						</div>
 
-						<div className="pointer-events-none absolute -right-4 -bottom-4 rounded-xl border border-border/60 bg-card/70 px-3 py-2 text-xs text-muted-foreground shadow-md backdrop-blur delay-700 duration-700 motion-safe:animate-in motion-safe:fade-in">
+						<div className="pointer-events-none absolute -right-1 -bottom-4 rounded-xl sm:-right-4 border border-border/60 bg-card/70 px-3 py-2 text-xs text-muted-foreground shadow-md backdrop-blur delay-700 duration-700 motion-safe:animate-in motion-safe:fade-in">
 							Real-time trend engine active
 						</div>
 					</section>
 				</main>
 
-				<section className="relative mx-auto w-full max-w-7xl px-6 pb-14 lg:px-10">
+				<section className="relative mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-14 lg:px-10">
 					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{features.map((feature, index) => {
 							const Icon = feature.icon
