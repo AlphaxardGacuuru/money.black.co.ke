@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 export function AppBottomNav() {
 	const { setDateFilters } = useApp()
-	const { isCurrentOrParentUrl } = useCurrentUrl()
+	const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl()
 	const dateAwareRoutes = new Set(["/categories", "/transactions", "/overview"])
 
 	return (
@@ -26,14 +26,14 @@ export function AppBottomNav() {
 							size="none"
 							aria-current={isActive ? "page" : undefined}
 							onClick={(event) => {
-								if (isActive && dateAwareRoutes.has(href)) {
-									event.preventDefault()
-									setDateFilters((current) => getTodayDateFilter(current))
-
+								if (!isCurrentUrl(item.href)) {
 									return
 								}
-								if (isCurrentOrParentUrl(item.href)) {
-									event.preventDefault()
+
+								event.preventDefault()
+
+								if (dateAwareRoutes.has(href)) {
+									setDateFilters((current) => getTodayDateFilter(current))
 								}
 							}}
 							className="flex min-w-0 flex-1 justify-center">

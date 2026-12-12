@@ -16,7 +16,7 @@ import type { NavItem } from "@/types"
 
 export function NavMain({ items = [] }: { items: NavItem[] }) {
 	const { setDateFilters } = useApp()
-	const { isCurrentOrParentUrl } = useCurrentUrl()
+	const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl()
 	const { isMobile, setOpen, setOpenMobile } = useSidebar()
 	const dateAwareRoutes = new Set(["/categories", "/transactions", "/overview"])
 
@@ -50,7 +50,7 @@ export function NavMain({ items = [] }: { items: NavItem[] }) {
 								href={toUrl(item.href)}
 								onClick={(event) => {
 									if (
-										isCurrentOrParentUrl(item.href) &&
+										isCurrentUrl(item.href) &&
 										dateAwareRoutes.has(toUrl(item.href))
 									) {
 										event.preventDefault()
