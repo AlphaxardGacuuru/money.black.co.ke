@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 import { cleanupOutdatedCaches, precacheAndRoute } from "workbox-precaching"
 import { registerRoute } from "workbox-routing"
-import { CacheFirst, NetworkFirst } from "workbox-strategies"
+import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from "workbox-strategies"
+import { CacheableResponsePlugin } from "workbox-cacheable-response"
 import { ExpirationPlugin } from "workbox-expiration"
 
 declare const self: ServiceWorkerGlobalScope
@@ -159,18 +160,34 @@ self.addEventListener("install", (event) => {
 })
 
 // ─── SPA navigation fallback ──────────────────────────────────────────────────
-// Every page is the app shell, routed on the client by TanStack Router. Kept
-// for a month so the app still opens while offline. After the phone has been
-// idle the first request often stalls instead of failing, which left a blank
-// screen until a reload, so the cached page is used whenever the network
-// hasn't answered within 3 seconds.
+// Every page is the app shell, routed on the client by TanStack Router, so any
+// cached page can stand in for another. After the phone has been idle the first
+// request often stalls instead of failing, so the cached shell is served straight
+// away and refreshed in the background for the next visit. Only a first visit
+// waits on the network. Kept for a month so the app still opens while offline.
+const NAVIGATION_CACHE = "navigation"
+
 registerRoute(
 	({ request }) => request.mode === "navigate",
-	new NetworkFirst({
-		cacheName: "navigation",
-		networkTimeoutSeconds: 3,
+	new StaleWhileRevalidate({
+		cacheName: NAVIGATION_CACHE,
 		plugins: [
+			new CacheableResponsePlugin({ statuses: [200] }),
 			new ExpirationPlugin({ maxEntries: 10, maxAgeSeconds: 30 * 24 * 60 * 60 }),
+			{
+				// A page not visited before (e.g. opened from a notification) uses
+				// the shell saved for any other page.
+				cachedResponseWillBeUsed: async ({ cachedResponse }) => {
+					if (cachedResponse) {
+						return cachedResponse
+					}
+
+					const cache = await caches.open(NAVIGATION_CACHE)
+					const [key] = await cache.keys()
+
+					return (key && (await cache.match(key))) || null
+				},
+			},
 			{ handlerDidError: () => caches.match(OFFLINE_URL) },
 		],
 	})
