@@ -51,7 +51,10 @@ const GUEST_ONLY = new Set([
 	"auth/two-factor-challenge",
 ])
 
-const PUBLIC = new Set(["welcome", "auth/socialite-callback"])
+const PUBLIC = new Set(["welcome", "auth/socialite-callback", "terms", "privacy"])
+
+// Pages that render on their own, without the app or auth layout.
+const STANDALONE = new Set(["welcome", "terms", "privacy"])
 
 const pages = import.meta.glob<{
 	default: ComponentType<Record<string, unknown>>
@@ -172,7 +175,7 @@ function applyLayout(
 	layoutProps: Record<string, unknown>
 ) {
 	switch (true) {
-		case componentName === "welcome":
+		case STANDALONE.has(componentName):
 			return element
 		case componentName.startsWith("auth/"):
 			return <AuthLayout {...layoutProps}>{element}</AuthLayout>

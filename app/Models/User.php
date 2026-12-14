@@ -22,7 +22,7 @@ use Laravel\Passkeys\PasskeyAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use NotificationChannels\WebPush\HasPushSubscriptions;
 
-#[Fillable(['name', 'email', 'password', 'google_id', 'email_verified_at', 'settings', 'avatar'])]
+#[Fillable(['name', 'email', 'password', 'google_id', 'email_verified_at', 'settings', 'avatar', 'terms_accepted_at'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements PasskeyUser, TwoFactorAuthenticatableContract
 {
@@ -62,6 +62,7 @@ class User extends Authenticatable implements PasskeyUser, TwoFactorAuthenticata
             'two_factor_confirmed_at' => 'datetime',
             'settings' => 'object',
             'last_active_at' => 'datetime',
+            'terms_accepted_at' => 'datetime',
         ];
     }
 

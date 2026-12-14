@@ -1,17 +1,26 @@
 import { Link } from "@/components/ui/link"
 import { Head } from "@/lib/spa"
+import { useState } from "react"
 import {
 	ArrowRight,
+	Banknote,
+	Bus,
 	Calculator,
 	CheckCircle2,
 	CircleDollarSign,
 	Fingerprint,
+	Lightbulb,
 	ScanLine,
 	Share2,
+	ShoppingBag,
+	ShoppingBasket,
+	Smartphone,
 	Sparkles,
+	UtensilsCrossed,
 	Wallet,
 } from "lucide-react"
 import AppLogo from "@/components/app-logo"
+import LegalLinks from "@/components/legal/legal-links"
 import { useApp } from "@/contexts/AppContext"
 import { getHomePageHref } from "@/lib/home-page"
 import { toUrl } from "@/lib/utils"
@@ -26,6 +35,8 @@ type FeatureItem = {
 	title: string
 	description: string
 	icon: typeof Wallet
+	photo: string
+	alt: string
 }
 
 const features: FeatureItem[] = [
@@ -34,38 +45,145 @@ const features: FeatureItem[] = [
 		description:
 			"Monitor cash, mobile money, and bank balances in one clean timeline.",
 		icon: Wallet,
+		photo: "/img/money/features/accounts.webp",
+		alt: "A phone held to a card terminal to pay",
 	},
 	{
 		title: "Scan Your Receipts",
 		description:
 			"Snap a photo or upload a PDF. AI reads the shop, items and totals and sorts them into your categories for you to check.",
 		icon: ScanLine,
+		photo: "/img/money/features/receipts.webp",
+		alt: "A receipt curling out of a payment terminal",
 	},
 	{
 		title: "Share From Any App",
 		description:
 			"Install the app on Android and share receipts straight from your gallery, email or WhatsApp.",
 		icon: Share2,
+		photo: "/img/money/features/share.webp",
+		alt: "A phone in hand next to a cappuccino on a café table",
 	},
 	{
 		title: "Category Intelligence",
 		description:
 			"Start with ready-made categories, see monthly totals and trends, and get suggestions each month as your spending changes.",
 		icon: CircleDollarSign,
+		photo: "/img/money/features/categories.webp",
+		alt: "A notebook, a spending chart, coins and a calculator",
 	},
 	{
 		title: "Passkeys and 2FA",
 		description:
 			"Sign in with Google, then unlock with your fingerprint or face. Add an authenticator app for extra protection.",
 		icon: Fingerprint,
+		photo: "/img/money/features/passkeys.webp",
+		alt: "A thumb on a phone's fingerprint prompt",
 	},
 	{
 		title: "Handy Tools",
 		description:
 			"A calculator, length and area converters, a BMI calculator, and import from 1Money to bring your history along.",
 		icon: Calculator,
+		photo: "/img/money/features/tools.webp",
+		alt: "A calculator next to a grid notebook and a pencil",
 	},
 ]
+
+type SpendingCategory = {
+	name: string
+	amount: string
+	share: number
+	photo: string
+	alt: string
+	icon: typeof Wallet
+}
+
+// Adds up to the KES 84,230 monthly spend in the Snapshot card, with Transport
+// as its 31% top category
+const spendingCategories: SpendingCategory[] = [
+	{
+		name: "Transport",
+		amount: "KES 26,110",
+		share: 31,
+		photo: "/img/money/transport.webp",
+		alt: "A blue matatu in Nairobi traffic",
+		icon: Bus,
+	},
+	{
+		name: "Groceries",
+		amount: "KES 18,540",
+		share: 22,
+		photo: "/img/money/groceries.webp",
+		alt: "Bananas, tomatoes and mangoes on a market stall in Lamu",
+		icon: ShoppingBasket,
+	},
+	{
+		name: "Shopping",
+		amount: "KES 14,050",
+		share: 17,
+		photo: "/img/money/shopping.webp",
+		alt: "Someone holding four paper shopping bags",
+		icon: ShoppingBag,
+	},
+	{
+		name: "Eating Out",
+		amount: "KES 12,380",
+		share: 15,
+		photo: "/img/money/eating-out.webp",
+		alt: "A platter of grilled meat skewers with sauces",
+		icon: UtensilsCrossed,
+	},
+	{
+		name: "Utilities",
+		amount: "KES 8,650",
+		share: 10,
+		photo: "/img/money/utilities.webp",
+		alt: "An energy-saving light bulb glowing in the dark",
+		icon: Lightbulb,
+	},
+	{
+		name: "Airtime & Data",
+		amount: "KES 4,500",
+		share: 5,
+		photo: "/img/money/airtime.webp",
+		alt: "A hand holding a phone",
+		icon: Smartphone,
+	},
+]
+
+/** A photo, or a brand gradient with the icon until the photo is added. */
+function WelcomePhoto({
+	src,
+	alt,
+	icon: Icon,
+}: {
+	src: string
+	alt: string
+	icon: typeof Wallet
+}) {
+	const [isMissing, setIsMissing] = useState(false)
+
+	if (isMissing) {
+		return (
+			<div
+				aria-hidden="true"
+				className="flex size-full items-center justify-center bg-linear-to-br from-(--brand-indigo) to-(--brand-blend)">
+				<Icon className="size-16 text-white/25" />
+			</div>
+		)
+	}
+
+	return (
+		<img
+			src={src}
+			alt={alt}
+			loading="lazy"
+			onError={() => setIsMissing(true)}
+			className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+		/>
+	)
+}
 
 export default function Welcome({ canRegister = true }: WelcomeProps) {
 	const { auth } = useApp()
@@ -244,6 +362,68 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 					</section>
 				</main>
 
+				{/* START: Category Strip */}
+				<section className="relative mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-14 lg:px-10">
+					<div className="mb-6 max-w-2xl space-y-2">
+						<h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+							See where every shilling goes.
+						</h2>
+						<p className="text-muted-foreground">
+							Fare, sukuma, tokens and the odd plate of choma: every
+							transaction lands in a category, so the month adds up at a
+							glance.
+						</p>
+					</div>
+
+					<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+						{spendingCategories.map((category) => (
+							<article
+								key={category.name}
+								className="group relative aspect-square overflow-hidden rounded-2xl shadow-md ring-1 ring-black/5">
+								<WelcomePhoto
+									src={category.photo}
+									alt={category.alt}
+									icon={category.icon}
+								/>
+								<div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/80 via-black/30 to-transparent p-3 text-white sm:p-4">
+									<p className="text-sm font-semibold">{category.name}</p>
+									<p className="text-xs text-white/80">{category.amount}</p>
+									<div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/25">
+										<div
+											className="h-full rounded-full bg-(--brand-lime)"
+											style={{ width: `${category.share}%` }}
+										/>
+									</div>
+								</div>
+							</article>
+						))}
+					</div>
+				</section>
+				{/* END: Category Strip */}
+
+				{/* START: Money Band */}
+				<section className="relative mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-14 lg:px-10">
+					<div className="group relative h-72 overflow-hidden rounded-3xl shadow-xl sm:h-80 lg:h-96">
+						<WelcomePhoto
+							src="/img/money/shillings.webp"
+							alt="A pile of Kenyan shilling coins"
+							icon={Banknote}
+						/>
+						<div className="absolute inset-0 flex items-end bg-linear-to-t from-black/80 via-black/40 to-transparent p-6 sm:bg-linear-to-r sm:items-center sm:p-10 lg:p-14">
+							<div className="max-w-md space-y-2 text-white">
+								<h2 className="text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
+									Cash, M-Pesa or bank. It all counts.
+								</h2>
+								<p className="text-white/85">
+									Coins in your pocket or a balance on your phone: every
+									account adds up to one total you can trust.
+								</p>
+							</div>
+						</div>
+					</div>
+				</section>
+				{/* END: Money Band */}
+
 				<section className="relative mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-14 lg:px-10">
 					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{features.map((feature, index) => {
@@ -252,22 +432,35 @@ export default function Welcome({ canRegister = true }: WelcomeProps) {
 							return (
 								<article
 									key={feature.title}
-									className="rounded-2xl border border-border/70 bg-card/80 p-5 shadow-xs backdrop-blur duration-700 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4"
+									className="group overflow-hidden rounded-2xl border border-border/70 bg-card/80 shadow-xs backdrop-blur duration-700 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4"
 									style={{ animationDelay: `${index * 150}ms` }}>
-									<div className="mb-3 inline-flex rounded-lg bg-primary/10 p-2.5 text-primary">
-										<Icon className="size-5" />
+									<div className="aspect-video overflow-hidden">
+										<WelcomePhoto
+											src={feature.photo}
+											alt={feature.alt}
+											icon={feature.icon}
+										/>
 									</div>
-									<h3 className="text-lg font-semibold tracking-tight">
-										{feature.title}
-									</h3>
-									<p className="mt-2 text-sm text-muted-foreground">
-										{feature.description}
-									</p>
+									<div className="p-5">
+										<div className="mb-3 inline-flex rounded-lg bg-primary/10 p-2.5 text-primary">
+											<Icon className="size-5" />
+										</div>
+										<h3 className="text-lg font-semibold tracking-tight">
+											{feature.title}
+										</h3>
+										<p className="mt-2 text-sm text-muted-foreground">
+											{feature.description}
+										</p>
+									</div>
 								</article>
 							)
 						})}
 					</div>
 				</section>
+
+				<footer className="relative mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
+					<LegalLinks />
+				</footer>
 			</div>
 		</>
 	)

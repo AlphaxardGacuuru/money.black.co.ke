@@ -86,6 +86,8 @@ class AuthenticatedSessionController extends Controller
                 'avatar' => $avatarUrl,
                 'email_verified_at' => now(),
                 'password' => Str::random(40),
+                // Signing up with Google means agreeing to the terms shown next to the button.
+                'terms_accepted_at' => now(),
             ]);
 
             Referral::record($request->cookie('referral_ref'), $dbUser);

@@ -58,6 +58,8 @@ class GoogleAuthenticationTest extends TestCase
 
         $user = User::query()->where('email', 'google-user@example.com')->firstOrFail();
 
+        $this->assertNotNull($user->terms_accepted_at);
+
         $this->assertDatabaseHas('personal_access_tokens', [
             'tokenable_id' => $user->id,
             'name' => 'web',
