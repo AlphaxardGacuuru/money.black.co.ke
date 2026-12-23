@@ -191,7 +191,7 @@ class GenerateInvoicesJob implements ShouldQueue
                         $superAdmin = User::firstOrCreate(
                             ["email" => "al@property.black.co.ke"],
                             [
-                                'name' => 'Super Admin',
+                                'name' => 'Black Property',
                                 'email' => 'al@property.black.co.ke',
                                 'email_verified_at' => now(),
                                 'avatar' => 'avatars/male-avatar.png',
@@ -305,7 +305,7 @@ class GenerateInvoicesJob implements ShouldQueue
         $superAdmin = User::firstOrCreate(
             ["email" => "al@property.black.co.ke"],
             [
-                'name' => 'Super Admin',
+                'name' => 'Black Property',
                 'email' => 'al@property.black.co.ke',
                 'email_verified_at' => now(),
                 'avatar' => 'avatars/male-avatar.png',
