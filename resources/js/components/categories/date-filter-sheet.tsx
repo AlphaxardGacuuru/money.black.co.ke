@@ -178,7 +178,7 @@ export default function DateFilterSheet() {
 					className="w-full">
 					{/* Date Filter Start */}
 					<Button
-						variant={isActive ? "default" : "outline"}
+						variant={isActive ? "default" : "secondary"}
 						size="lg"
 						className="h-auto gap-2 rounded-3xl px-4 py-2 text-sm">
 						<span className="whitespace-pre-line text-center leading-tight">

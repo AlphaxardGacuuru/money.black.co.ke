@@ -15,7 +15,7 @@ class AdminUserController extends Controller
     public function __construct(protected UserService $service) {}
 
     /**
-     * Every user, newest first, filtered by search, referral and push.
+     * Every user, newest first, filtered by search, referral, push and install.
      */
     public function index(Request $request): JsonResponse
     {
@@ -24,6 +24,7 @@ class AdminUserController extends Controller
             'search' => ['nullable', 'string', 'max:255'],
             'referred' => ['nullable', 'boolean'],
             'push' => ['nullable', 'boolean'],
+            'installed' => ['nullable', 'boolean'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
@@ -39,6 +40,7 @@ class AdminUserController extends Controller
                     'email' => $user->email,
                     'avatar' => $user->avatar,
                     'pushSubscriptionsCount' => $user->push_subscriptions_count,
+                    'pwaInstalledAt' => $user->settings?->pwaInstalledAt ?? null,
                     'referralsCount' => $user->referrals_made_count,
                     'referredBy' => $user->referral?->referrer
                         ? ['id' => $user->referral->referrer->id, 'name' => $user->referral->referrer->name]

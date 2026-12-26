@@ -35,6 +35,9 @@ class UserResource extends JsonResource
             'referrals_count' => $this
                 ->referralsMade()
                 ->count(),
+            'push_subscriptions_count' => $this->push_subscriptions_count ?? $this
+                ->pushSubscriptions()
+                ->count(),
         ];
     }
 }

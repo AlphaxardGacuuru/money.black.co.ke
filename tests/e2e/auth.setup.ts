@@ -15,6 +15,9 @@ setup("signs in the smoke test user", async ({ page }) => {
 			`->updateOrCreate(["email" => "${E2E_EMAIL}"], [`,
 			'"name" => "E2E Smoke Test",',
 			'"email_verified_at" => now(),',
+			// The smoke tests run as the installed app, where the
+			// notifications prompt would otherwise open over every page.
+			'"settings" => ["permissionsOnboardedAt" => now()->toIso8601String()],',
 			`"password" => Illuminate\\Support\\Facades\\Hash::make("${E2E_PASSWORD}"),`,
 			"]);",
 		].join(" ")}'`,

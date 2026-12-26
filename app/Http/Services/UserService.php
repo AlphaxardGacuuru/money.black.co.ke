@@ -57,6 +57,12 @@ class UserService extends Service
                     ? $query->whereHas('pushSubscriptions')
                     : $query->whereDoesntHave('pushSubscriptions')
             )
+            ->when(
+                $request->filled('installed'),
+                fn (Builder $query) => $request->boolean('installed')
+                    ? $query->whereNotNull('settings->pwaInstalledAt')
+                    : $query->whereNull('settings->pwaInstalledAt')
+            )
             ->withCount(['referralsMade', 'pushSubscriptions'])
             ->with('referral.referrer:id,name')
             ->latest()

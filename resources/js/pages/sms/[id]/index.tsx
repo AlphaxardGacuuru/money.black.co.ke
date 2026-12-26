@@ -146,7 +146,7 @@ export default function SmsReviewPage() {
 							</DialogDescription>
 							<DialogFooter className="gap-2">
 								<DialogClose asChild>
-									<Button variant="outline">Cancel</Button>
+									<Button variant="secondary">Cancel</Button>
 								</DialogClose>
 								<Button
 									variant="destructive"
@@ -201,7 +201,7 @@ export default function SmsReviewPage() {
 									</Button>
 									<Button
 										type="button"
-										variant="outline"
+										variant="secondary"
 										onClick={() => setEnteringManually(true)}>
 										<PencilLine />
 										Enter it manually

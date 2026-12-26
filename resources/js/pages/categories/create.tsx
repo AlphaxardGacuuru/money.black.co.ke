@@ -143,17 +143,12 @@ export default function CreateCategory({ defaultType }: CreateCategoryProps) {
 
 					{/* Form Actions Section Start */}
 					<div className="flex justify-between">
-						<Button
-							variant="outline"
-							asChild>
-							<Link
-								href="/categories"
-								variant="unstyled"
-								size="none">
-								<ArrowLeft className="size-4" />
-								Back to Categories
-							</Link>
-						</Button>
+						<Link
+							href="/categories"
+							variant="outline">
+							<ArrowLeft className="size-4" />
+							Back to Categories
+						</Link>
 
 						<Button
 							type="submit"

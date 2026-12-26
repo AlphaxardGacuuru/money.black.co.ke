@@ -158,7 +158,7 @@ export default function TransactionFilterSheet({
 							Apply
 						</Button>
 						<Button
-							variant="outline"
+							variant="secondary"
 							className="flex-1"
 							onClick={handleClear}
 							title="Clear filters">

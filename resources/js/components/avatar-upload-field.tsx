@@ -229,7 +229,7 @@ export function AvatarUploadField({
 						<Button
 							type="button"
 							size="sm"
-							variant="outline"
+							variant="secondary"
 							onClick={browse}>
 							<ImageUp className="size-4" />
 							Upload new picture

@@ -313,17 +313,12 @@ export default function EditAccount() {
 					{/* Actions Section End */}
 					{/* Back Navigation Section Start */}
 					<div className="flex justify-center">
-						<Button
-							variant="outline"
-							asChild>
-							<Link
-								href="/accounts"
-								variant="unstyled"
-								size="none">
-								<ArrowLeft className="size-4" />
-								Back to Accounts
-							</Link>
-						</Button>
+						<Link
+							href="/accounts"
+							variant="outline">
+							<ArrowLeft className="size-4" />
+							Back to Accounts
+						</Link>
 					</div>
 					{/* Back Navigation Section End */}
 				</form>

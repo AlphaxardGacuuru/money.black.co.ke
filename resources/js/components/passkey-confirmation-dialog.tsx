@@ -184,7 +184,7 @@ export default function PasskeyConfirmationDialog({ isOpen, onClose, onContinue 
 							)}
 							<Button
 								type="button"
-								variant={canUsePasskey ? "outline" : "default"}
+								variant={canUsePasskey ? "secondary" : "default"}
 								disabled={processing}
 								onClick={handleSendCode}>
 								{processing && !canUsePasskey ? <Spinner /> : <Mail />}
@@ -219,7 +219,7 @@ export default function PasskeyConfirmationDialog({ isOpen, onClose, onContinue 
 							<div className="flex w-full gap-3">
 								<Button
 									type="button"
-									variant="outline"
+									variant="secondary"
 									className="flex-1"
 									disabled={processing}
 									onClick={handleSendCode}>

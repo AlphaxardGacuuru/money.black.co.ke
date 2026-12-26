@@ -360,7 +360,7 @@ export default function CategoryGrid({
 						<Button
 							type="button"
 							className="grow rounded-lg"
-							variant={interactionMode === "edit" ? "default" : "outline"}
+							variant={interactionMode === "edit" ? "default" : "secondary"}
 							size="sm"
 							disabled={isReordering}
 							onClick={() =>

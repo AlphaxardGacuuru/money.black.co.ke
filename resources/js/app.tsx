@@ -23,6 +23,7 @@ import SettingsLayout from "@/layouts/settings/layout"
 import { AppProvider } from "@/contexts/AppContext"
 import AppLockScreen from "@/components/app-lock-screen"
 import InstallAppOnboardingModal from "@/components/install-app-onboarding-modal"
+import { MobileInstallGate } from "@/components/mobile-install-gate"
 import PermissionsOnboardingModal from "@/components/permissions-onboarding-modal"
 import { discoverPageRoutes } from "@/router/page-routes"
 import NotFound from "@/components/not-found"
@@ -71,12 +72,16 @@ function RootLayout() {
 		<QueryClientProvider client={queryClient}>
 			<AppProvider>
 				<TooltipProvider delayDuration={0}>
-					<Outlet />
+					{/* The onboarding modals sit inside the gate so they never
+					open over the install screen. */}
+					<MobileInstallGate>
+						<Outlet />
+						<InstallAppOnboardingModal />
+						<PermissionsOnboardingModal />
+					</MobileInstallGate>
 				</TooltipProvider>
 				<Toaster />
 				<AppLockScreen />
-				<InstallAppOnboardingModal />
-				<PermissionsOnboardingModal />
 			</AppProvider>
 		</QueryClientProvider>
 	)

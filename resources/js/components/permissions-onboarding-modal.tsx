@@ -136,7 +136,7 @@ export default function PermissionsOnboardingModal() {
 				<DialogFooter className="sm:justify-center">
 					<Button
 						type="button"
-						variant="outline"
+						variant="secondary"
 						disabled={processing}
 						onClick={handleSkip}>
 						Not now

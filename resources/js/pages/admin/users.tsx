@@ -33,7 +33,7 @@ import {
 	useDeleteUser,
 } from "@/queries/admin"
 
-type UserFilterKey = "referred" | "push"
+type UserFilterKey = "referred" | "push" | "installed"
 type UserFilterValue = "any" | "yes" | "no"
 
 const USER_FILTERS: {
@@ -44,11 +44,18 @@ const USER_FILTERS: {
 }[] = [
 	{ key: "referred", label: "Referral", yes: "Referred", no: "Not referred" },
 	{ key: "push", label: "Push", yes: "Push on", no: "Push off" },
+	{
+		key: "installed",
+		label: "Installed",
+		yes: "Installed",
+		no: "Not installed",
+	},
 ]
 
 const DEFAULT_FILTERS: Record<UserFilterKey, UserFilterValue> = {
 	referred: "any",
 	push: "any",
+	installed: "any",
 }
 
 const timeAgo = (date: string) =>
@@ -171,7 +178,7 @@ function ReferredByCell({ user }: { user: AdminUser }) {
 			onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
 				<Button
-					variant="outline"
+					variant="secondary"
 					size="sm">
 					Set referrer
 				</Button>
@@ -308,18 +315,33 @@ export default function AdminUsers() {
 			),
 		},
 		{
-			id: "push",
-			header: "Push",
+			id: "installed",
+			header: "Installed",
+			enableSorting: false,
+			cell: ({ row }) =>
+				row.original.pwaInstalledAt ? (
+					<Badge
+						variant="secondary"
+						className="border-transparent bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+						Installed
+					</Badge>
+				) : (
+					<span className="text-xs text-muted-foreground">Not installed</span>
+				),
+		},
+		{
+			id: "notifications",
+			header: "Notifications",
 			enableSorting: false,
 			cell: ({ row }) =>
 				row.original.pushSubscriptionsCount > 0 ? (
 					<Badge
-						variant="secondary"
-						className="border-transparent bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-						On
+						variant="outline"
+						className="text-xs font-normal whitespace-nowrap">
+						Push
 					</Badge>
 				) : (
-					<span className="text-xs text-muted-foreground">Off</span>
+					<span className="text-xs text-muted-foreground">None</span>
 				),
 		},
 		{

@@ -246,7 +246,7 @@ export default function ReceiptReviewForm({ receipt, accounts, categories, onCon
 
 				<Button
 					type="button"
-					variant="outline"
+					variant="secondary"
 					onClick={() => setItems((current) => [...current, emptyItem()])}>
 					<Plus />
 					Add item

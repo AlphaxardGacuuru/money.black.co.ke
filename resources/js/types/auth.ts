@@ -1,5 +1,6 @@
 export type UserSettings = {
 	permissionsOnboardedAt?: string
+	pwaInstalledAt?: string
 	[key: string]: unknown
 }
 
@@ -21,6 +22,7 @@ export type User = {
 	app_lock_enabled?: boolean
 	app_locked?: boolean
 	referrals_count?: number
+	push_subscriptions_count?: number
 	settings?: UserSettings | null
 	created_at: string
 	updated_at: string

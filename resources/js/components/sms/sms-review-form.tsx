@@ -258,7 +258,7 @@ export default function SmsReviewForm({ sms, accounts, categories, onConfirmed }
 
 				<Button
 					type="button"
-					variant="outline"
+					variant="secondary"
 					onClick={() => setItems((current) => [...current, emptyItem()])}>
 					<Plus />
 					Add transaction

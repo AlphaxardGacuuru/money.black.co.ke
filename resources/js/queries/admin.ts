@@ -40,6 +40,8 @@ export type AdminUser = {
 	email: string
 	avatar: string | null
 	pushSubscriptionsCount: number
+	/** When the app was installed on a device, from settings.pwaInstalledAt. */
+	pwaInstalledAt: string | null
 	referralsCount: number
 	/** Who this user is credited to as a referral, if anyone. */
 	referredBy: { id: string; name: string } | null
@@ -55,6 +57,7 @@ export type AdminUserFilters = {
 	search?: string
 	referred?: boolean
 	push?: boolean
+	installed?: boolean
 }
 
 export function useAdminUsers(

@@ -97,7 +97,7 @@ export default function ReceiptsPage() {
 
 				<Link
 					href="/sms"
-					variant="solid"
+					variant="outline"
 					size="none"
 					aria-label="Add an SMS"
 					title="Add an SMS"

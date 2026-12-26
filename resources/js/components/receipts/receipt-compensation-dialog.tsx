@@ -137,7 +137,7 @@ export default function ReceiptCompensationDialog({
 			<DialogTrigger asChild>
 				<Button
 					type="button"
-					variant="outline"
+					variant="secondary"
 					disabled={remaining <= 0}
 					data-test="add-compensation-button">
 					<HandCoins />
@@ -246,7 +246,7 @@ export default function ReceiptCompensationDialog({
 							<DialogClose asChild>
 								<Button
 									type="button"
-									variant="outline">
+									variant="secondary">
 									Cancel
 								</Button>
 							</DialogClose>

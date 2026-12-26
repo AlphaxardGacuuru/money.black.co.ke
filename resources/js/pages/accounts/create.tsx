@@ -196,17 +196,12 @@ export default function CreateAccount() {
 
 					{/* Form Actions Section Start */}
 					<div className="flex justify-between">
-						<Button
-							variant="outline"
-							asChild>
-							<Link
-								href="/accounts"
-								variant="unstyled"
-								size="none">
-								<ArrowLeft className="size-4" />
-								Back to Accounts
-							</Link>
-						</Button>
+						<Link
+							href="/accounts"
+							variant="outline">
+							<ArrowLeft className="size-4" />
+							Back to Accounts
+						</Link>
 
 						<Button
 							type="submit"

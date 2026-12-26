@@ -94,4 +94,5 @@ Route::middleware(['auth:sanctum', EnsureAppUnlocked::class])->group(function() 
     });
 
     Route::post('onboarding/permissions', [OnboardingController::class, 'completePermissions']);
+    Route::post('onboarding/pwa-installed', [OnboardingController::class, 'recordPwaInstalled']);
 });

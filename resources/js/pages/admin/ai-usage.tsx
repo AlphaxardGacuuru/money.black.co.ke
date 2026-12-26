@@ -112,7 +112,7 @@ export default function AiUsagePage() {
 						/>
 						<div className="flex items-center gap-1">
 							<Button
-								variant="outline"
+								variant="secondary"
 								size="icon"
 								aria-label="Previous month"
 								onClick={() => setMonth((current) => shiftMonth(current, -1))}>
@@ -122,7 +122,7 @@ export default function AiUsagePage() {
 								{monthLabel(month)}
 							</span>
 							<Button
-								variant="outline"
+								variant="secondary"
 								size="icon"
 								aria-label="Next month"
 								disabled={isCurrentMonth}

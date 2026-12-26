@@ -266,17 +266,12 @@ export default function EditCategory() {
 					{/* Actions Section End */}
 					{/* Back Navigation Section Start */}
 					<div className="flex justify-center">
-						<Button
-							variant="outline"
-							asChild>
-							<Link
-								href="/categories"
-								variant="unstyled"
-								size="none">
-								<ArrowLeft className="size-4" />
-								Back to Categories
-							</Link>
-						</Button>
+						<Link
+							href="/categories"
+							variant="outline">
+							<ArrowLeft className="size-4" />
+							Back to Categories
+						</Link>
 					</div>
 					{/* Back Navigation Section End */}
 				</form>

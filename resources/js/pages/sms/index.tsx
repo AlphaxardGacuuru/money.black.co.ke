@@ -144,7 +144,7 @@ export default function SmsPage() {
 						</Button>
 						<Button
 							type="button"
-							variant="outline"
+							variant="secondary"
 							disabled={submitting}
 							onClick={handlePaste}
 							data-test="paste-sms-button">
