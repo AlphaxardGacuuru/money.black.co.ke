@@ -311,6 +311,12 @@ export default function AddTransactionSheet({
 
 	// Calculator Input Handler Section Start
 	function handleCalcKey(key: CalculatorKey): void {
+		// Keypad buttons don't take focus on iOS, so the notes keyboard stays
+		// open and shifts the submit button's tap target. Close it first.
+		if (document.activeElement instanceof HTMLInputElement) {
+			document.activeElement.blur()
+		}
+
 		setCalcDisplay((prev) => applyCalculatorKey(prev, key))
 	}
 	// Calculator Input Handler Section End
@@ -572,6 +578,15 @@ export default function AddTransactionSheet({
 									name="notes"
 									value={notes}
 									onChange={(event) => setNotes(event.target.value)}
+									onKeyDown={(event) => {
+										// Without an amount, Enter just closes the keyboard
+										// instead of silently doing nothing.
+										if (event.key === "Enter" && !canSubmit) {
+											event.preventDefault()
+											event.currentTarget.blur()
+										}
+									}}
+									enterKeyHint="done"
 									error={errors.notes}
 								/>
 								{/* Notes Section End */}
