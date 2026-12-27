@@ -47,7 +47,9 @@ export default function SmsReviewPage() {
 
 	// Starts from the list's copy (if any) and refreshes in the background.
 	const { data: sms, isError } = useQuery(smsQuery(id))
-	const { data: accounts = [] } = useQuery(receiptAccountsQuery())
+	const { data: accounts = [], isPending: accountsPending } = useQuery(
+		receiptAccountsQuery()
+	)
 	const { data: categories = [] } = useQuery(smsCategoriesQuery())
 
 	const [enteringManually, setEnteringManually] = useState(false)
@@ -102,15 +104,15 @@ export default function SmsReviewPage() {
 	}
 
 	// The list's copy has no transactions, so the form waits for the full message.
+	// It also waits for the accounts, since it picks the default account once.
 	const hasDetails = sms?.items !== undefined
-	const showForm =
-		hasDetails && (sms.status === "review" || (sms.status === "failed" && enteringManually))
+	const reviewing =
+		sms?.status === "review" || (sms?.status === "failed" && enteringManually)
+	const showForm = hasDetails && !accountsPending && reviewing
 	const isLoadingDetails =
 		!sms ||
-		(!hasDetails &&
-			(sms.status === "review" ||
-				sms.status === "confirmed" ||
-				(sms.status === "failed" && enteringManually)))
+		(reviewing && (!hasDetails || accountsPending)) ||
+		(sms.status === "confirmed" && !hasDetails)
 
 	return (
 		<>

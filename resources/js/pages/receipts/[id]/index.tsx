@@ -63,7 +63,9 @@ export default function ReceiptReviewPage() {
 
 	// Starts from the list's copy (if any) and refreshes in the background.
 	const { data: receipt, isError } = useQuery(receiptQuery(id))
-	const { data: accounts = [] } = useQuery(receiptAccountsQuery())
+	const { data: accounts = [], isPending: accountsPending } = useQuery(
+		receiptAccountsQuery()
+	)
 	const { data: categories = [] } = useQuery(receiptCategoriesQuery())
 	const { data: incomeCategories = [] } = useQuery({
 		...receiptIncomeCategoriesQuery(),
@@ -124,20 +126,19 @@ export default function ReceiptReviewPage() {
 	}
 
 	// The list's copy has no line items, so the form and the added
-	// transactions wait for the full receipt.
+	// transactions wait for the full receipt. The form also waits for the
+	// accounts, since it picks the default account once.
 	const hasDetails = receipt?.items !== undefined
-	const showForm =
-		hasDetails &&
-		(receipt.status === "review" ||
-			(receipt.status === "failed" && enteringManually))
+	const reviewing =
+		receipt?.status === "review" ||
+		(receipt?.status === "failed" && enteringManually)
+	const showForm = hasDetails && !accountsPending && reviewing
 	const compensated = receipt?.compensated ?? 0
 	const remainingToCompensate = Math.max((receipt?.total ?? 0) - compensated, 0)
 	const isLoadingDetails =
 		!receipt ||
-		(!hasDetails &&
-			(receipt.status === "review" ||
-				receipt.status === "confirmed" ||
-				(receipt.status === "failed" && enteringManually)))
+		(reviewing && (!hasDetails || accountsPending)) ||
+		(receipt.status === "confirmed" && !hasDetails)
 
 	return (
 		<>
