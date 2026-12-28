@@ -180,9 +180,11 @@ export default function Login({
 							)
 
 							toast.error(validationMessages.join(" • "))
+						} else if (e.response?.status === 429) {
+							toast.error("Too many attempts. Please wait a minute and try again.")
+						} else {
+							toast.error("Something went wrong!")
 						}
-
-						toast.error("Something went wrong!")
 					})
 					.finally(() => {
 						setProcessing(false)

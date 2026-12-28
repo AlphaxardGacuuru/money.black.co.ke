@@ -97,6 +97,24 @@ class AuthenticationTest extends TestCase
             ->assertJsonValidationErrors('email');
     }
 
+    public function test_users_are_rate_limited()
+    {
+        $user = User::factory()->create();
+
+        $attempt = fn (string $email, string $password) => $this->postJson(route('login.store'), [
+            'email' => $email,
+            'password' => $password,
+            'device_name' => 'test-device',
+        ]);
+
+        collect(range(1, 5))
+            ->each(fn () => $attempt($user->email, 'wrong-password')->assertUnprocessable());
+
+        // Even the right password has to wait, but other accounts don't.
+        $attempt($user->email, 'password')->assertTooManyRequests();
+        $attempt(User::factory()->create()->email, 'password')->assertOk();
+    }
+
     public function test_users_can_logout()
     {
         $user = User::factory()->create();
