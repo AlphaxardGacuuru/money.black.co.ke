@@ -22,7 +22,6 @@ import AuthLayout from "@/layouts/auth-layout"
 import SettingsLayout from "@/layouts/settings/layout"
 import { AppProvider } from "@/contexts/AppContext"
 import AppLockScreen from "@/components/app-lock-screen"
-import InstallAppOnboardingModal from "@/components/install-app-onboarding-modal"
 import { MobileInstallGate } from "@/components/mobile-install-gate"
 import PermissionsOnboardingModal from "@/components/permissions-onboarding-modal"
 import { discoverPageRoutes } from "@/router/page-routes"
@@ -52,7 +51,12 @@ const GUEST_ONLY = new Set([
 	"auth/two-factor-challenge",
 ])
 
-const PUBLIC = new Set(["welcome", "auth/socialite-callback", "terms", "privacy"])
+const PUBLIC = new Set([
+	"welcome",
+	"auth/socialite-callback",
+	"terms",
+	"privacy",
+])
 
 // Pages that render on their own, without the app or auth layout.
 const STANDALONE = new Set(["welcome", "terms", "privacy"])
@@ -72,11 +76,10 @@ function RootLayout() {
 		<QueryClientProvider client={queryClient}>
 			<AppProvider>
 				<TooltipProvider delayDuration={0}>
-					{/* The onboarding modals sit inside the gate so they never
-					open over the install screen. */}
+					{/* The notifications modal sits inside the gate so it never
+					opens over the install screen. */}
 					<MobileInstallGate>
 						<Outlet />
-						<InstallAppOnboardingModal />
 						<PermissionsOnboardingModal />
 					</MobileInstallGate>
 				</TooltipProvider>

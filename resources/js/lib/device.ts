@@ -1,7 +1,7 @@
 // Phones and tablets, whatever their screen width. A tablet in landscape is
 // wider than the useIsMobile() breakpoint but still installs the app from the
-// browser the same way a phone does, so install and notification prompts go
-// by the device rather than the viewport.
+// browser the same way a phone does, so the install screen goes by the
+// device rather than the viewport.
 const MOBILE_USER_AGENT =
 	/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Opera Mini/i
 

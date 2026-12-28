@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import { useApp } from "@/contexts/AppContext"
-import { usePwaInstallStepResolved } from "@/hooks/use-onboarding-sequence"
 import { usePwaInstall } from "@/hooks/use-pwa-install"
 import { usePushNotifications } from "@/hooks/use-push-notifications"
 import OnboardingController from "@/actions/App/Http/Controllers/OnboardingController"
@@ -25,7 +24,6 @@ export default function PermissionsOnboardingModal() {
 	const { auth } = useApp()
 	const queryClient = useQueryClient()
 	const { isSupported, permission, subscribe } = usePushNotifications()
-	const pwaInstallStepResolved = usePwaInstallStepResolved()
 	const { isInstalled } = usePwaInstall()
 
 	const [open, setOpen] = useState(false)
@@ -50,7 +48,6 @@ export default function PermissionsOnboardingModal() {
 			!auth ||
 			onboardedAt ||
 			hasPromptedForNotificationsThisVisit ||
-			!pwaInstallStepResolved ||
 			// Only ask once the app is actually installed and running
 			// standalone — never prompt for this in a regular browser tab.
 			!isInstalled
@@ -72,14 +69,7 @@ export default function PermissionsOnboardingModal() {
 
 		hasPromptedForNotificationsThisVisit = true
 		setOpen(true)
-	}, [
-		auth,
-		onboardedAt,
-		isSupported,
-		permission,
-		pwaInstallStepResolved,
-		isInstalled,
-	])
+	}, [auth, onboardedAt, isSupported, permission, isInstalled])
 
 	async function handleEnable() {
 		setProcessing(true)
