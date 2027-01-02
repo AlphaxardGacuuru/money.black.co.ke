@@ -1,6 +1,7 @@
 import { Plus, Trash2 } from "lucide-react"
 import { useMemo, useState } from "react"
 import InputError from "@/components/input-error"
+import ReceiptCategoryTotals from "@/components/receipts/receipt-category-totals"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { SelectField, SelectItem } from "@/components/ui/select"
@@ -266,18 +267,15 @@ export default function ReceiptReviewForm({ receipt, accounts, categories, onCon
 						items so the transactions add up to the total paid.
 					</p>
 				)}
-				{Object.keys(breakdown).length > 0 && (
-					<ul className="space-y-1 border-t pt-2">
-						{Object.entries(breakdown).map(([categoryId, amount]) => (
-							<li
-								key={categoryId}
-								className="flex justify-between">
-								<span>{categoryNames[categoryId] ?? "Category"}</span>
-								<span className="font-medium">{formatAmount(amount, receipt.currency)}</span>
-							</li>
-						))}
-					</ul>
-				)}
+				<ReceiptCategoryTotals
+					totals={Object.entries(breakdown).map(([categoryId, amount]) => ({
+						categoryId,
+						name: categoryNames[categoryId] ?? "Category",
+						amount,
+					}))}
+					currency={receipt.currency}
+					className="border-t pt-2"
+				/>
 			</div>
 
 			<Button

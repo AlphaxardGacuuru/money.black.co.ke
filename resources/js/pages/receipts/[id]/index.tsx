@@ -11,6 +11,8 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 import Heading from "@/components/heading"
+import ReceiptCategoryTotals from "@/components/receipts/receipt-category-totals"
+import type { ReceiptCategoryTotal } from "@/components/receipts/receipt-category-totals"
 import ReceiptCompensationDialog from "@/components/receipts/receipt-compensation-dialog"
 import ReceiptPreview from "@/components/receipts/receipt-preview"
 import ReceiptProgress from "@/components/receipts/receipt-progress"
@@ -135,6 +137,28 @@ export default function ReceiptReviewPage() {
 	const showForm = hasDetails && !accountsPending && reviewing
 	const compensated = receipt?.compensated ?? 0
 	const remainingToCompensate = Math.max((receipt?.total ?? 0) - compensated, 0)
+	// The totals by category shown while reviewing, kept once confirmed so
+	// they can be looked up later. Built from the added transactions, so
+	// they match what was recorded.
+	const transactions = receipt?.transactions ?? []
+	const transactionsTotal = transactions.reduce(
+		(sum, transaction) => sum + transaction.amount,
+		0
+	)
+	const categoryTotals = Object.values(
+		transactions.reduce<Record<string, ReceiptCategoryTotal>>(
+			(totals, transaction) => ({
+				...totals,
+				[transaction.categoryId]: {
+					categoryId: transaction.categoryId,
+					name: transaction.categoryName ?? "Category",
+					amount:
+						(totals[transaction.categoryId]?.amount ?? 0) + transaction.amount,
+				},
+			}),
+			{}
+		)
+	)
 	const isLoadingDetails =
 		!receipt ||
 		(reviewing && (!hasDetails || accountsPending)) ||
@@ -285,6 +309,20 @@ export default function ReceiptReviewPage() {
 										</li>
 									))}
 								</ul>
+
+								{transactions.length > 0 && (
+									<div className="space-y-2 rounded-lg bg-muted/50 p-4 text-sm">
+										<div className="flex justify-between">
+											<span className="text-muted-foreground">Total added</span>
+											<span>{formatAmount(transactionsTotal, receipt.currency)}</span>
+										</div>
+										<ReceiptCategoryTotals
+											totals={categoryTotals}
+											currency={receipt.currency}
+											className="border-t pt-2"
+										/>
+									</div>
+								)}
 
 								<div
 									className="space-y-3 border-t pt-4"
