@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { PlaceholderPattern } from "@/components/ui/placeholder-pattern"
 import { useApp } from "@/contexts/AppContext"
+import { isCancel } from "axios"
 import Axios from "@/lib/axios"
 import DateFilterSheet from "@/components/categories/date-filter-sheet"
 import SwipeableDateView from "@/components/swipeable-date-view"
@@ -74,6 +75,9 @@ export default function TransactionsIndex() {
 	const [periodSummary, setPeriodSummary] = useState<TransactionPeriodSummary>(
 		DEFAULT_TRANSACTION_PERIOD_SUMMARY
 	)
+	// Bumped after a transaction is saved or deleted, to reload the list and
+	// summary with the current filters.
+	const [reloadKey, setReloadKey] = useState(0)
 
 	useEffect(() => {
 		props.get("categories", props.setCategories, "categories")
@@ -90,7 +94,11 @@ export default function TransactionsIndex() {
 				? `?${txQuery}`
 				: ""
 
-		Axios.get(`/api/transactions${combined}`)
+		// A newer load (filters changed again) cancels this one, so an older
+		// response can't land last and replace the filtered list.
+		const controller = new AbortController()
+
+		Axios.get(`/api/transactions${combined}`, { signal: controller.signal })
 			.then((response) => {
 				const transactions = response.data?.data ?? []
 				const summary =
@@ -105,10 +113,16 @@ export default function TransactionsIndex() {
 					currency: String(summary.currency ?? "KES"),
 				})
 			})
-			.catch(() => {
+			.catch((error: unknown) => {
+				if (isCancel(error)) {
+					return
+				}
+
 				props.setErrors(["Failed to fetch transactions"])
 			})
-	}, [props.dateFilters, txFilters])
+
+		return () => controller.abort()
+	}, [props.dateFilters, txFilters, reloadKey])
 
 	function formatCurrencyAmount(value: number): string {
 		return value.toLocaleString(undefined, {
@@ -398,6 +412,7 @@ export default function TransactionsIndex() {
 						accounts={props.accounts}
 						transaction={sheetTransaction}
 						redirectTo="/transactions"
+						onSaved={() => setReloadKey((key) => key + 1)}
 					/>
 					{/* Transaction Sheet Section End */}
 				</SwipeableDateView>

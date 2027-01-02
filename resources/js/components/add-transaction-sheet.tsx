@@ -38,6 +38,11 @@ type AddTransactionSheetProps = {
 	categories: Category[]
 	accounts: Account[]
 	redirectTo?: string
+	/**
+	 * Called after a save or delete instead of refetching the transactions
+	 * here, for a page that loads its own list (with its filters and summary).
+	 */
+	onSaved?: () => void
 	transaction?: {
 		id: number | string
 		amount: number | string
@@ -155,6 +160,7 @@ export default function AddTransactionSheet({
 	categories,
 	accounts,
 	redirectTo = "/categories",
+	onSaved,
 	transaction = null,
 }: AddTransactionSheetProps) {
 	const props = useApp()
@@ -217,7 +223,12 @@ export default function AddTransactionSheet({
 				setTransactionDate(getTransactionDateValue(null, props.dateFilters))
 				const query = buildFilterQuery(props.dateFilters)
 				props.get(`categories${query}`, props.setCategories, "categories")
-				props.get(`transactions${query}`, props.setTransactions, "transactions")
+
+				if (onSaved) {
+					onSaved()
+				} else {
+					props.get(`transactions${query}`, props.setTransactions, "transactions")
+				}
 			})
 			.finally(() => {
 				setIsDeleting(false)
@@ -276,7 +287,12 @@ export default function AddTransactionSheet({
 				toast.success(response.data.message)
 				const query = buildFilterQuery(props.dateFilters)
 				props.get(`categories${query}`, props.setCategories, "categories")
-				props.get(`transactions${query}`, props.setTransactions, "transactions")
+
+				if (onSaved) {
+					onSaved()
+				} else {
+					props.get(`transactions${query}`, props.setTransactions, "transactions")
+				}
 			})
 			.catch((error: unknown) => {
 				const response = (
