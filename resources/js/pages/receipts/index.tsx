@@ -97,11 +97,11 @@ export default function ReceiptsPage() {
 
 				<Link
 					href="/sms"
-					variant="outline"
+					variant="solid"
 					size="none"
 					aria-label="Add an SMS"
 					title="Add an SMS"
-					className="h-14 min-w-14 rounded-full px-4 normal-case shadow-lg sm:px-5"
+					className="h-14 min-w-14 rounded-full px-4 shadow-lg sm:px-5"
 					data-test="add-sms-button">
 					<MessageSquareText className="size-5" />
 					<span className="hidden sm:inline">Add an SMS</span>
